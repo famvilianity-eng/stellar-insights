@@ -19,16 +19,17 @@ use tokio::sync::broadcast;
 use tracing::{error, info, warn};
 use uuid::Uuid;
 
-const MAX_CONCURRENT_CONNECTIONS: usize = 1_000;
+const MAX_CONCURRENT_CONNECTIONS: usize = 10_000;
 const MAX_CONNECTIONS_PER_IP: usize = 10;
 const MAX_CONNECT_ATTEMPTS_PER_IP: u32 = 20;
 const IP_RATE_LIMIT_WINDOW: Duration = Duration::from_secs(60);
 const MAX_PENDING_OUTGOING_MESSAGES: usize = 32;
 const MAX_TEXT_MESSAGE_SIZE: usize = 64 * 1024;
 const MAX_BINARY_MESSAGE_SIZE: usize = 64 * 1024;
-const WS_IDLE_TIMEOUT: Duration = Duration::from_secs(90);
+const WS_IDLE_TIMEOUT: Duration = Duration::from_secs(300); // 5 minutes idle timeout
 const MAX_MESSAGES_PER_WINDOW: u32 = 100;
 const MESSAGE_RATE_LIMIT_WINDOW: Duration = Duration::from_secs(60);
+const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(30);
 
 type SharedWebSocketSender = Arc<tokio::sync::Mutex<SplitSink<WebSocket, Message>>>;
 

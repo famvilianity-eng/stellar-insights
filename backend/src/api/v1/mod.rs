@@ -1,6 +1,6 @@
 use crate::api::{
     account_merges, anchors, cache_stats, corridors, cost_calculator, fee_bump, liquidity_pools,
-    metrics, oauth, price_feed as price_feed_api, rpc, webhooks,
+    metrics, oauth, price_feed as price_feed_api, rpc, webhooks, websocket_metrics,
 };
 use crate::auth_middleware::auth_middleware;
 use crate::cache::CacheManager;
@@ -81,6 +81,7 @@ pub fn routes(
     cors: CorsLayer,
     pool: sqlx::SqlitePool,
     cache: Arc<CacheManager>,
+    ws_state: Arc<crate::websocket::WsState>,
 ) -> Router {
     // 1. Cached routes
     let cached_routes = Router::new()
@@ -154,7 +155,9 @@ pub fn routes(
         .nest("/cache/stats", cache_stats::routes(cache.clone()))
         .nest("/metrics", metrics::routes(cache.clone()))
         .nest("/analytics", crate::api::analytics_dashboard::routes(cache))
-        .nest("/jobs", job_monitoring_routes(pool.clone()));
+        .nest("/jobs", job_monitoring_routes(pool.clone()))
+        .route("/websocket/metrics", get(websocket_metrics::get_websocket_metrics))
+        .with_state(ws_state);
 
     // 6. OAuth routes
     let oauth_routes = oauth::routes(pool);

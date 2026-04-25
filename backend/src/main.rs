@@ -419,6 +419,7 @@ async fn main() -> anyhow::Result<()> {
         cors,
         pool.clone(),
         cache.clone(),
+        ws_state.clone(),
     );
 
     // Admin routes (backfill, etc.) — mounted at /admin

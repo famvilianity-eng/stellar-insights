@@ -20,6 +20,8 @@ use utoipa::OpenApi;
         (url = "https://api.stellarinsights.io", description = "Production server")
     ),
     paths(
+        // WebSocket
+        crate::api::websocket_metrics::get_websocket_metrics,
         // Anchors
         crate::api::anchors::get_anchor,
         crate::api::anchors::get_anchor_by_account,
@@ -165,6 +167,7 @@ use utoipa::OpenApi;
     ),
     components(
         schemas(
+            crate::api::websocket_metrics::WebSocketMetrics,
             crate::api::anchors::AnchorsResponse,
             crate::api::anchors::AnchorMetricsResponse,
             crate::api::corridors::CorridorResponse,
@@ -185,6 +188,7 @@ use utoipa::OpenApi;
         )
     ),
     tags(
+        (name = "WebSocket", description = "WebSocket connection metrics and monitoring"),
         (name = "Alerts", description = "Alert management and notification endpoints"),
         (name = "Analytics", description = "API analytics endpoints"),
         (name = "Anchors", description = "Anchor management and metrics endpoints"),
